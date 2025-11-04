@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!-- Mirrored from f1b3fc05-145f-4ad8-8fc5-cc50ca2e12d6-00-2e547pwi5au4k.sisko.replit.dev/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 17:18:15 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASGEN RAXSYI DAN AZURA</title>
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #f1f1f1;
+            --text-secondary: #b8b8b8;
+            --player1: #4cc9f0;
+            --player2: #f72585;
+            --modal-overlay: rgba(0, 0, 0, 0.85);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: headerSlideDown 1s ease-out;
+        }
+        
+        @keyframes headerSlideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, var(--player1), var(--player2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 2s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 5px rgba(76, 201, 240, 0.5);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(247, 37, 133, 0.7);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--accent);
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: navSlideIn 1s ease-out 0.3s both;
+        }
+        
+        @keyframes navSlideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            margin: 0 1rem;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-item:hover::before {
+            left: 100%;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            background-color: var(--highlight);
+            color: white;
+            box-shadow: 0 4px 10px rgba(233, 69, 96, 0.4);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            animation: contentFadeIn 1s ease-out 0.5s both;
+        }
+        
+        @keyframes contentFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--highlight);
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, var(--player1), var(--player2));
+            animation: underlineSlide 2s infinite alternate;
+        }
+        
+        @keyframes underlineSlide {
+            from {
+                width: 30%;
+            }
+            to {
+                width: 70%;
+            }
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-item {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            animation: cardFadeIn 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .gallery-item:nth-child(1) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.8s; }
+        .gallery-item:nth-child(3) { animation-delay: 1.0s; }
+        .gallery-item:nth-child(4) { animation-delay: 1.2s; }
+        
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-info {
+            padding: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--highlight);
+        }
+        
+        .gallery-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Victory Section */
+        .victory-section {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: victoryPulse 3s infinite alternate;
+        }
+        
+        @keyframes victoryPulse {
+            from {
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            }
+            to {
+                box-shadow: 0 5px 25px rgba(233, 69, 96, 0.3);
+            }
+        }
+        
+        .victory-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+        }
+        
+        .victory-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .victory-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: gold;
+            animation: trophySpin 5s infinite linear;
+        }
+        
+        @keyframes trophySpin {
+            0% {
+                transform: rotateY(0);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+        
+        .victory-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--highlight);
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Players Section */
+        .players-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .player-card {
+            flex: 1;
+            background-color: var(--secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .player-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--player1), var(--player2));
+        }
+        
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .player-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--highlight));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .player-card:hover .player-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .player-avatar::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .player-card:hover .player-avatar::after {
+            transform: rotate(225deg);
+        }
+        
+        .player-name {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .player-rank {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .player-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+        }
+        
+        .player-stat {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .player-stat:hover {
+            transform: scale(1.1);
+        }
+        
+        .player-stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .player-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .player-1 .player-name {
+            color: var(--player1);
+        }
+        
+        .player-2 .player-name {
+            color: var(--player2);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+            animation: modalZoomIn 0.3s ease-out;
+        }
+        
+        @keyframes modalZoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .modal-close:hover {
+            color: var(--highlight);
+            transform: rotate(90deg);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--player1), var(--player2));
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-link {
+            margin: 0 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--highlight);
+            transition: width 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--highlight);
+        }
+        
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .victory-stats {
+                flex-direction: column;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                margin: 0.3rem 0;
+                width: 80%;
+                text-align: center;
+            }
+            
+            .players-section {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+            }
+            
+            .modal-close {
+                top: 10px;
+                right: 15px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>JASGEN RAXSYI AND AZURA</h1>
+            <p class="subtitle">Koleksi SS WIN DAN SG</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index-2.html" class="nav-item active">MENU UTAMA</a>
+            <a href="gallery.html" class="nav-item">GALLERY</a>
+            <a href="contact.html" class="nav-item">CONTACT</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <h2 class="section-title">SCREENSHOT (SS SG)</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="ss%20sg/raxsyi.png" alt="Screenshot 1" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">TEROMPET</h3>
+                    <p class="gallery-desc">Raxsyi.</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="ss%20sg/azura.png" alt="Screenshot 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">OPM</h3>
+                    <p class="gallery-desc">Azura.</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">SCREENSHOT (SS WIN)</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="ss%20win/1.png" alt="Screenshot Galeri 1" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 1</h3>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="ss%20win/2.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 2</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="ss%20win/3.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 3</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="ss%20win/4.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 4</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/5.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 5</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/6.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 6</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/7.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 7</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/8.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 8</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/9.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 9</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/10.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 10</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/11.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 11</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20win/12.png" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 12</h3>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">SCREENSHOT (SS WIN CR GARENA)</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="ss%20cr%20garena/1.jpg" alt="Screenshot Galeri 1" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 1</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="ss%20cr%20garena/2.jpg" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 2</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="ss%20cr%20garena/3.jpg" alt="Screenshot Galeri 2" class="gallery-img">
+                <div class="gallery-info">
+                    <h3 class="gallery-title">WIN 3</h3>
+                </div>
+            </div>
+        </div>
+        
+        <section class="victory-section">
+            <div class="victory-content">
+                <div class="victory-icon">🏆</div>
+                <h2>HASIL KEMENANGAN ISIAN</h2>
+                <p>Statistik kemenangan terbaru dan pencapaian dalam permainan</p>
+                
+                <div class="victory-stats">
+                    <div class="stat-item">
+                        <div class="stat-value"></div>
+                        <div class="stat-label">Total Kemenangan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"></div>
+                        <div class="stat-label">Win Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"></div>
+                        <div class="stat-label">Kill Tertinggi</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"></div>
+                        <div class="stat-label">K/D Ratio</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <h2 class="section-title">PEMAIN</h2>
+        <div class="players-section">
+            <div class="player-card player-1">
+                <div class="player-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="player-name">Raxsyi</h3>
+                <p class="player-rank"></p>
+                <div class="player-stats">
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-card player-2">
+                <div class="player-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="player-name">Azura</h3>
+                <p class="player-rank"></p>
+                <div class="player-stats">
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                    <div class="player-stat">
+                        <div class="player-stat-value"></div>
+                        <div class="player-stat-label"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal untuk gambar -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-content">
+            <img src="#" alt="" class="modal-img" id="modalImg">
+        </div>
+    </div>
+    
+    <footer>
+        <div class="nav-container">
+            <a href="index-2.html" class="nav-item active">MENU UTAMA</a>
+            <a href="gallery.html" class="nav-item">GALLERY</a>
+            <a href="contact.html" class="nav-item">CONTACT</a>
+        </div>
+    </footer>
+    
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalClose = document.getElementById('modalClose');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        // Open modal when gallery item is clicked
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('.gallery-img').src;
+                modalImg.src = imgSrc;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal
+        modalClose.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside the image
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Navigation functionality
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from f1b3fc05-145f-4ad8-8fc5-cc50ca2e12d6-00-2e547pwi5au4k.sisko.replit.dev/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Nov 2025 17:18:25 GMT -->
+</html>
